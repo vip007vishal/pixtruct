@@ -1,6 +1,9 @@
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { PIXEL_CONFIG } from './PixelConfig.js';
+
 /**
- * CursorField — Physical pointer velocity, trailing wake, and damped recovery
- * Drives the 3-tier pixel displacement field without abrupt snapping.
+ * CursorField — Physical pointer velocity, trailing wake, damped recovery,
+ * and a 6-slot interaction memory ring buffer with zero per-frame allocations.
  */
 export class CursorField {
   constructor(options = {}) {
@@ -23,6 +26,19 @@ export class CursorField {
     this.active = false;
 
     this._lastMoveTime = 0;
+    this._lastImpulseTime = 0;
+    this._impulseIdx = 0;
+
+    // Pre-allocated Vector4 slots: (x, y, strength, ageProgress)
+    this.impulses = Array.from(
+      { length: PIXEL_CONFIG.maxImpulses },
+      () => new THREE.Vector4(0.5, 0.5, 0.0, 1.0)
+    );
+    this.impulseDirs = Array.from(
+      { length: PIXEL_CONFIG.maxImpulses },
+      () => new THREE.Vector2(0.0, 0.0)
+    );
+
     this._bindEvents();
   }
 
@@ -58,8 +74,8 @@ export class CursorField {
     }
 
     const clampedDt = Math.min(dt, 0.05);
-    const followRate = 1.0 - Math.exp(-16.0 * clampedDt);
-    const trailRate = 1.0 - Math.exp(-5.5 * clampedDt);
+    const followRate = 1.0 - Math.exp(-15.0 * clampedDt);
+    const trailRate = 1.0 - Math.exp(-4.8 * clampedDt);
 
     this.prevX = this.smoothX;
     this.prevY = this.smoothY;
@@ -72,24 +88,46 @@ export class CursorField {
 
     const dx = this.smoothX - this.prevX;
     const dy = this.smoothY - this.prevY;
-    const instVx = dx / Math.max(clampedDt, 0.004);
-    const instVy = dy / Math.max(clampedDt, 0.004);
+    const invDt = 1.0 / Math.max(clampedDt, 0.004);
+    const instVx = dx * invDt;
+    const instVy = dy * invDt;
 
-    // Damped velocity smoothing
-    const velLerp = 1.0 - Math.exp(-11.0 * clampedDt);
+    const velLerp = 1.0 - Math.exp(-10.5 * clampedDt);
     this.vx += (instVx - this.vx) * velLerp;
     this.vy += (instVy - this.vy) * velLerp;
 
     const rawSpeed = Math.hypot(this.vx, this.vy);
-    this.speed = Math.min(rawSpeed * 0.42, 1.5);
+    this.speed = Math.min(rawSpeed * 0.45, 1.6);
 
-    const idleMs = performance.now() - this._lastMoveTime;
-    const targetEnergy = this.active && idleMs < 1400 ? Math.min(0.42 + this.speed * 0.72, 1.0) : 0.0;
+    const now = performance.now();
+    const idleMs = now - this._lastMoveTime;
+    const targetEnergy = this.active && idleMs < 1300
+      ? Math.min(0.35 + this.speed * 0.78, 1.0)
+      : 0.0;
+
+    // Damped spring-like recovery
     const energyRate = targetEnergy > this.energy
-      ? 1.0 - Math.exp(-12.0 * clampedDt)
-      : 1.0 - Math.exp(-2.6 * clampedDt);
-
+      ? 1.0 - Math.exp(-13.0 * clampedDt)
+      : 1.0 - Math.exp(-2.4 * clampedDt);
     this.energy += (targetEnergy - this.energy) * energyRate;
+
+    // Record short-lived interaction memory impulses when moving
+    if (this.active && this.speed > 0.14 && (now - this._lastImpulseTime) > PIXEL_CONFIG.impulseIntervalMs) {
+      this._lastImpulseTime = now;
+      const slot = this.impulses[this._impulseIdx];
+      const dirSlot = this.impulseDirs[this._impulseIdx];
+      slot.set(this.smoothX, this.smoothY, Math.min(0.35 + this.speed * 0.55, 1.0), 0.0);
+      dirSlot.set(this.vx * 0.18, this.vy * 0.18);
+      this._impulseIdx = (this._impulseIdx + 1) % PIXEL_CONFIG.maxImpulses;
+    }
+
+    // Decay all memory impulses smoothly
+    for (let i = 0; i < PIXEL_CONFIG.maxImpulses; i++) {
+      const imp = this.impulses[i];
+      if (imp.w < 1.0) {
+        imp.w = Math.min(1.0, imp.w + clampedDt * PIXEL_CONFIG.impulseDecayRate);
+      }
+    }
   }
 
   destroy() {

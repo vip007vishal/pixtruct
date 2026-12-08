@@ -1,9 +1,10 @@
 import { RendererManager } from './webgl/RendererManager.js';
+import { ProcessModel3D } from './webgl/ProcessModel3D.js';
 import { MotionSystem } from './motion/MotionSystem.js';
 
 const PROJECTS = {
   kloten: {
-    code: 'PROJECT 01 · RESIDENTIAL · ZURICH',
+    code: 'MONOGRAPH 01 · RESIDENTIAL · ZURICH',
     title: 'Haus Kloten',
     img: 'assets/images/project-kloten.jpg',
     desc: 'Anchored into a 22-degree moraine slope overlooking Lake Zurich, Haus Kloten balances an eight-metre post-tensioned concrete cantilever above a tranquil basalt reflection court. Interior daylight is calibrated through recessed north-facing clerestory apertures.',
@@ -17,7 +18,7 @@ const PROJECTS = {
     ]
   },
   vespera: {
-    code: 'PROJECT 02 · CULTURAL · BASEL',
+    code: 'MONOGRAPH 02 · CULTURAL · BASEL',
     title: 'Vespera Pavilion',
     img: 'assets/images/project-vespera.jpg',
     desc: 'Designed as a quiet civic chamber for sculpture and architectural exhibitions, Vespera pairs load-bearing Jura limestone colonnades with a continuous wafer-thin roof plane and frameless structural glass walls.',
@@ -31,7 +32,7 @@ const PROJECTS = {
     ]
   },
   foundry: {
-    code: 'PROJECT 03 · ADAPTIVE REUSE · LONDON',
+    code: 'MONOGRAPH 03 · ADAPTIVE REUSE · LONDON',
     title: 'The Foundry Loft',
     img: 'assets/images/project-foundry.jpg',
     desc: 'A 1920s cast-iron workshop in Clerkenwell re-engineered into an interdisciplinary studio. Original riveted steel trusses were sandblasted and paired with new acoustic concrete floor plates and warm European oak soffits.',
@@ -45,7 +46,7 @@ const PROJECTS = {
     ]
   },
   solis: {
-    code: 'PROJECT 04 · COMMERCIAL · MUNICH',
+    code: 'MONOGRAPH 04 · COMMERCIAL · MUNICH',
     title: 'Solis Tower',
     img: 'assets/images/project-solis.jpg',
     desc: 'An eleven-storey engineering headquarters wrapped in 640 precision-extruded anodised aluminium solar louvers. Each fin is angled to eliminate summer solar gain while preserving unobstructed views across the Munich skyline.',
@@ -66,39 +67,68 @@ const PROCESS_LABELS = {
   3: 'STAGE 03 — STRUCTURAL CONCRETE & STEEL FRAME',
   4: 'STAGE 04 — THERMAL ENVELOPE & LOW-IRON GLAZING',
   5: 'STAGE 05 — INTERIOR CRAFTSMANSHIP & JOINERY',
-  6: 'STAGE 06 — HANDOVER & DIGITAL TWIN ARCHIVE'
+  6: 'STAGE 06 — COMPLETED ARCHITECTURE & HANDOVER'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Initialize WebGL Pixel-Reactive Architectural Surface
-  const canvas = document.getElementById('pixel-canvas');
-  const rendererManager = new RendererManager(canvas, { reducedMotion });
+  // 1. Initialize Transparent WebGL Pixel-Displacement Overlay
+  const pixelCanvas = document.getElementById('pixel-canvas');
+  const rendererManager = new RendererManager(pixelCanvas, { reducedMotion });
 
-  // 2. Initialize GSAP + Lenis Motion System
-  const motion = new MotionSystem({ rendererManager, reducedMotion });
+  // 2. Initialize 2.5D Three.js 6-Stage Construction Process Model
+  const processCanvas = document.getElementById('process-canvas');
+  const processModel = new ProcessModel3D(processCanvas, { reducedMotion });
+
+  const processStages = document.querySelectorAll('.process-stage');
+  const processLabel = document.getElementById('process-diagram-label');
+  const processCounter = document.getElementById('process-stage-counter');
+
+  const setProcessStage = (stageNum) => {
+    processStages.forEach((st) => {
+      const active = Number(st.dataset.stage) === stageNum;
+      st.classList.toggle('is-active', active);
+      st.setAttribute('aria-selected', String(active));
+    });
+    if (processLabel && PROCESS_LABELS[stageNum]) {
+      processLabel.textContent = PROCESS_LABELS[stageNum];
+    }
+    if (processCounter) {
+      processCounter.textContent = `0${stageNum} / 06`;
+    }
+    processModel.setStage(stageNum);
+  };
+
+  processStages.forEach((stage) => {
+    stage.addEventListener('click', () => setProcessStage(Number(stage.dataset.stage)));
+  });
+
+  // 3. Initialize Connected Motion System
+  const motion = new MotionSystem({
+    rendererManager,
+    onProcessStageChange: setProcessStage,
+    reducedMotion
+  });
   motion.init();
 
-  // 3. Interactive Disciplines Index
+  // 4. Preloaded Stacked Disciplines Index (Zero timeout race conditions)
   const disciplineItems = document.querySelectorAll('.discipline-item');
-  const previewImg = document.getElementById('discipline-preview-img');
+  const stageImages = document.querySelectorAll('.discipline-stage-img');
   const previewCode = document.getElementById('discipline-preview-code');
   const previewMeta = document.getElementById('discipline-preview-meta');
 
   const activateDiscipline = (item) => {
+    const idx = Number(item.getAttribute('data-index'));
     disciplineItems.forEach((el) => el.classList.remove('is-active'));
     item.classList.add('is-active');
-    const imgSrc = item.getAttribute('data-img');
+
+    stageImages.forEach((img, i) => {
+      img.classList.toggle('is-active', i === idx);
+    });
+
     const code = item.getAttribute('data-code');
     const meta = item.getAttribute('data-meta');
-    if (previewImg && imgSrc && previewImg.getAttribute('src') !== imgSrc) {
-      previewImg.style.opacity = '0.25';
-      setTimeout(() => {
-        previewImg.setAttribute('src', imgSrc);
-        previewImg.style.opacity = '1';
-      }, 140);
-    }
     if (previewCode && code) previewCode.textContent = code;
     if (previewMeta && meta) previewMeta.textContent = meta;
   };
@@ -109,42 +139,21 @@ document.addEventListener('DOMContentLoaded', () => {
     item.addEventListener('click', () => activateDiscipline(item));
   });
 
-  // 4. Interactive Construction Process Blueprint Stages
-  const processStages = document.querySelectorAll('.process-stage');
-  const bpLayers = document.querySelectorAll('#process-blueprint-svg .bp-layer');
-  const processLabel = document.getElementById('process-diagram-label');
-
-  const setProcessStage = (stageNum) => {
-    processStages.forEach((st) => {
-      st.classList.toggle('is-active', Number(st.dataset.stage) === stageNum);
-    });
-    bpLayers.forEach((layer) => {
-      const layerNum = Number(layer.dataset.stage);
-      layer.style.opacity = layerNum <= stageNum ? '1' : '0.14';
-      layer.style.transition = 'opacity 0.45s ease';
-    });
-    if (processLabel && PROCESS_LABELS[stageNum]) {
-      processLabel.textContent = PROCESS_LABELS[stageNum];
-    }
-  };
-
-  setProcessStage(1);
-  processStages.forEach((stage) => {
-    stage.addEventListener('click', () => setProcessStage(Number(stage.dataset.stage)));
-  });
-
-  // 5. Case Study Drawer Modal
+  // 5. Case Study Dossier Drawer (with Focus Management & Escape Handling)
   const modal = document.getElementById('case-modal');
+  const drawer = modal?.querySelector('.case-drawer');
   const caseClose = document.getElementById('case-close');
   const caseCode = document.getElementById('case-code');
   const caseImg = document.getElementById('case-img');
   const caseTitle = document.getElementById('case-title');
   const caseDesc = document.getElementById('case-desc');
   const caseSpecs = document.getElementById('case-specs');
+  let lastTriggerEl = null;
 
-  const openCase = (key) => {
+  const openCase = (key, triggerEl) => {
     const data = PROJECTS[key];
     if (!data || !modal) return;
+    lastTriggerEl = triggerEl || document.activeElement;
     caseCode.textContent = data.code;
     caseImg.src = data.img;
     caseImg.alt = data.title;
@@ -156,17 +165,21 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     motion.lenis?.stop();
+    caseClose?.focus();
   };
 
   const closeCase = () => {
-    if (!modal) return;
+    if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     motion.lenis?.start();
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+    }
   };
 
   document.querySelectorAll('[data-open-case]').forEach((el) => {
-    el.addEventListener('click', () => openCase(el.getAttribute('data-open-case')));
+    el.addEventListener('click', () => openCase(el.getAttribute('data-open-case'), el));
   });
   caseClose?.addEventListener('click', closeCase);
   modal?.addEventListener('click', (e) => {
@@ -176,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape' && modal?.classList.contains('is-open')) closeCase();
   });
 
-  // 6. Mobile Navigation Drawer
+  // 6. Art-Directed Mobile Navigation Drawer
   const navToggle = document.getElementById('nav-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
   const toggleDrawer = (open) => {
@@ -191,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => toggleDrawer(false));
   });
 
-  // 7. Enquiry Form Handler
+  // 7. Honest Enquiry Form Validation (No fake backend submission)
   const form = document.getElementById('enquire-form');
   const statusEl = document.getElementById('form-status');
   form?.addEventListener('submit', (e) => {
@@ -200,10 +213,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const email = form.querySelector('#client-email')?.value.trim();
     const brief = form.querySelector('#project-brief')?.value.trim();
     if (!name || !email || !brief || !email.includes('@')) {
-      statusEl.textContent = 'Please complete all required architectural brief fields.';
+      statusEl.textContent = 'Please complete all required architectural brief fields with a valid email.';
       return;
     }
-    statusEl.textContent = `Brief logged for ${name}. Our Zurich & London partners will respond within 48 hours.`;
-    form.reset();
+    statusEl.textContent = 'Brief validated. Note: Live submission endpoint is unconfigured in this static build.';
+  });
+
+  // Clean disposal on page unload
+  window.addEventListener('beforeunload', () => {
+    motion.destroy();
+    processModel.destroy();
+    rendererManager.destroy();
   });
 });

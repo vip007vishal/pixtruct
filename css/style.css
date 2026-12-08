@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PIXTRUCT — Architectural Digital Canvas Stylesheet
+   PIXTRUCT — Architectural Digital Canvas Stylesheet (Upgraded)
    ========================================================================== */
 
 *, *::before, *::after {
@@ -10,7 +10,7 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: auto; /* Controlled by Lenis */
+  scroll-behavior: auto;
   background-color: var(--bg-chalk);
   color: var(--ink-primary);
   -webkit-font-smoothing: antialiased;
@@ -22,7 +22,7 @@ body {
   font-size: var(--text-body);
   line-height: 1.62;
   color: var(--ink-primary);
-  background-color: transparent;
+  background-color: var(--bg-chalk);
   overflow-x: hidden;
   position: relative;
 }
@@ -44,15 +44,16 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+  text-align: left;
 }
 
-/* Fixed WebGL Pixel-Reactive Surface Canvas */
+/* Transparent GPU-Driven Pixel-Displacement Overlay */
 #pixel-canvas {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
   display: block;
 }
@@ -61,18 +62,17 @@ button {
   display: none;
 }
 
-.no-webgl body {
+/* Section Surface Treatments (CSS controls actual backgrounds) */
+.surface-chalk {
   background-color: var(--bg-chalk);
-  background-image:
-    linear-gradient(to right, rgba(21, 21, 19, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(21, 21, 19, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
-/* Main Content Layer */
-main, header, footer {
-  position: relative;
-  z-index: 2;
+.surface-limestone {
+  background-color: var(--bg-limestone);
+}
+
+.surface-obsidian {
+  background-color: var(--bg-obsidian);
 }
 
 .container {
@@ -80,14 +80,22 @@ main, header, footer {
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--gutter);
+  position: relative;
+  z-index: 2;
+}
+
+.site-header,
+.site-footer {
+  position: relative;
+  z-index: 2;
 }
 
 /* Typography Utilities */
 .font-display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 0.98;
+  letter-spacing: -0.028em;
+  line-height: 0.94;
 }
 
 .font-mono-label {
@@ -96,10 +104,6 @@ main, header, footer {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-secondary);
-}
-
-.text-accent {
-  color: var(--accent-bronze);
 }
 
 .reveal-mask {
@@ -125,26 +129,33 @@ main, header, footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: background-color 0.45s var(--ease-arch), border-color 0.45s var(--ease-arch), padding 0.45s var(--ease-arch), color 0.35s ease;
   border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.45s var(--ease-arch),
+    border-color 0.45s var(--ease-arch),
+    padding 0.45s var(--ease-arch),
+    color 0.35s ease;
 }
 
 .site-header.is-scrolled {
   padding-block: 14px;
-  background-color: rgba(246, 245, 241, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(246, 245, 241, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom-color: var(--line-hairline);
 }
 
-.site-header.is-dark-zone.is-scrolled {
-  background-color: rgba(18, 18, 16, 0.86);
-  border-bottom-color: var(--line-hairline-light);
+.site-header.is-limestone.is-scrolled {
+  background-color: rgba(235, 232, 224, 0.9);
+}
+
+.site-header.is-dark-zone {
   color: var(--ink-light);
 }
 
-.site-header.is-dark-zone:not(.is-scrolled) {
-  color: var(--ink-light);
+.site-header.is-dark-zone.is-scrolled {
+  background-color: rgba(18, 18, 16, 0.88);
+  border-bottom-color: var(--line-hairline-light);
 }
 
 .brand-mark {
@@ -201,7 +212,7 @@ main, header, footer {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding-block: 4px;
-  opacity: 0.78;
+  opacity: 0.74;
   transition: opacity 0.25s ease;
 }
 
@@ -238,7 +249,7 @@ main, header, footer {
   padding: 6px 0;
 }
 
-/* Mobile Drawer */
+/* Art-Directed Mobile Drawer */
 .mobile-drawer {
   position: fixed;
   inset: 0;
@@ -247,9 +258,8 @@ main, header, footer {
   color: var(--ink-light);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: var(--gutter);
-  gap: 20px;
+  justify-content: space-between;
+  padding: 96px var(--gutter) 36px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s var(--ease-arch);
@@ -260,29 +270,48 @@ main, header, footer {
   pointer-events: auto;
 }
 
-.mobile-drawer a {
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-drawer-links a {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 9vw, 3.8rem);
+  font-size: clamp(2.2rem, 8.5vw, 3.6rem);
   line-height: 1.08;
   border-bottom: 1px solid var(--line-hairline-light);
-  padding-bottom: 12px;
+  padding-bottom: 10px;
+}
+
+.mobile-drawer-links a span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-bronze);
+}
+
+.mobile-drawer-meta,
+.mobile-drawer-footer {
+  color: var(--ink-light-muted);
 }
 
 /* ==========================================================================
-   02. SECTION A — HERO: Architecture Coming Into Existence
+   02. SECTION A — HERO: Asymmetric 2.5D Architectural Composition
    ========================================================================== */
 .hero {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: clamp(92px, 12vh, 132px);
-  padding-bottom: clamp(28px, 4vh, 48px);
+  padding-top: clamp(96px, 13vh, 136px);
+  padding-bottom: clamp(24px, 3.5vh, 40px);
   position: relative;
   overflow: hidden;
 }
 
-/* Architectural Drafting Lines Overlay */
 .hero-drafting-svg {
   position: absolute;
   inset: 0;
@@ -290,28 +319,28 @@ main, header, footer {
   height: 100%;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.36;
+  opacity: 0.28;
 }
 
-.hero-drafting-svg line,
-.hero-drafting-svg rect {
+.hero-drafting-svg line {
   stroke: var(--ink-primary);
   stroke-width: 0.75;
-  fill: none;
 }
 
-.hero-grid {
+.hero-canvas-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: clamp(16px, 2.2vw, 32px);
-  align-items: end;
+  align-items: center;
   position: relative;
   z-index: 3;
+  margin-block: auto;
 }
 
-.hero-headline-col {
+.hero-headline-layer {
   grid-column: 1 / 8;
-  padding-bottom: clamp(12px, 3vh, 36px);
+  grid-row: 1;
+  z-index: 4;
+  pointer-events: none;
 }
 
 .hero-kicker {
@@ -329,8 +358,9 @@ main, header, footer {
 }
 
 .hero-title {
-  font-size: var(--text-hero);
-  margin-bottom: 28px;
+  font-size: clamp(3.3rem, 7.6vw, 7.8rem);
+  margin-bottom: 30px;
+  mix-blend-mode: normal;
 }
 
 .hero-title em {
@@ -338,104 +368,99 @@ main, header, footer {
   color: var(--accent-bronze);
 }
 
+.hero-sub-row {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 44ch;
+}
+
 .hero-lead {
-  max-width: 46ch;
   font-size: var(--text-lead);
   color: var(--ink-secondary);
   line-height: 1.55;
 }
 
-/* 2.5D Layered Architectural Hero Visualisation */
-.hero-stage-col {
-  grid-column: 8 / 13;
-  perspective: 1200px;
+.hero-datum-readout {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-hairline);
 }
 
-.arch-stage-25d {
+/* Asymmetric 2.5D Architectural Stage extending right */
+.hero-arch-stage {
+  grid-column: 6 / 13;
+  grid-row: 1;
   position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
+  perspective: 1400px;
   transform-style: preserve-3d;
-  will-change: transform;
+  z-index: 2;
+  padding-left: clamp(12px, 3vw, 48px);
 }
 
-.arch-layer-back {
+.arch-plane-datum {
   position: absolute;
-  inset: -14px 14px 14px -14px;
+  inset: 24px -18px -18px 48px;
   border: 1px solid var(--line-hairline-strong);
-  transform: translateZ(-28px);
+  transform: translateZ(-36px);
   pointer-events: none;
 }
 
-.arch-layer-main {
+.arch-plane-frame {
   position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 11;
   overflow: hidden;
   background-color: var(--bg-concrete);
   transform: translateZ(0px);
-  box-shadow: 0 28px 60px -24px rgba(21, 21, 19, 0.22);
+  box-shadow: 0 32px 68px -28px rgba(21, 21, 19, 0.25);
 }
 
-.arch-layer-main img {
+.arch-plane-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scale(1.06);
-  transition: transform 0.9s var(--ease-arch);
+  filter: contrast(1.03) saturate(0.92);
 }
 
-/* Localized Pixel-Cell Reveal Curtain on Hero Image */
-.pixel-reveal-overlay {
+.arch-blueprint-tint {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(246, 245, 241, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(246, 245, 241, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(to right, rgba(246, 245, 241, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 245, 241, 0.14) 1px, transparent 1px);
+  background-size: 36px 36px;
   pointer-events: none;
-  mix-blend-mode: overlay;
-  opacity: 0.45;
+  opacity: 0.42;
 }
 
-.arch-layer-front {
+.arch-plane-facade {
   position: absolute;
-  left: -24px;
-  bottom: 24px;
-  padding: 14px 18px;
-  background-color: rgba(246, 245, 241, 0.92);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--line-hairline);
-  transform: translateZ(34px);
-  min-width: 210px;
+  top: -16px;
+  right: 28px;
+  width: 34%;
+  height: 76%;
+  border: 1px solid rgba(246, 245, 241, 0.35);
+  transform: translateZ(26px);
+  pointer-events: none;
 }
 
-.arch-layer-front .spec-row {
+.arch-annotation-bar {
   display: flex;
   justify-content: space-between;
-  gap: 18px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-secondary);
-}
-
-.arch-layer-front .spec-row + .spec-row {
-  margin-top: 5px;
-  padding-top: 5px;
+  margin-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid var(--line-hairline);
-}
-
-.arch-layer-front strong {
-  color: var(--ink-primary);
-  font-weight: 500;
 }
 
 .hero-footer-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid var(--line-hairline);
   position: relative;
   z-index: 3;
@@ -443,7 +468,7 @@ main, header, footer {
 
 .hero-coords {
   display: flex;
-  gap: 28px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
@@ -465,7 +490,7 @@ main, header, footer {
 }
 
 /* ==========================================================================
-   03. SECTION B — STUDIO / PHILOSOPHY
+   03. SECTION B — STUDIO / PHILOSOPHY (Editorial Spread)
    ========================================================================== */
 .section {
   padding-block: var(--section-space);
@@ -481,48 +506,15 @@ main, header, footer {
   margin-bottom: clamp(40px, 6vw, 84px);
 }
 
-.studio-grid {
+.studio-editorial {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: clamp(24px, 3vw, 48px);
-  align-items: start;
+  gap: clamp(24px, 3.5vw, 56px);
+  align-items: center;
 }
 
-.studio-statement-col {
+.studio-image-stage {
   grid-column: 1 / 7;
-}
-
-.studio-title {
-  font-size: var(--text-h2);
-  margin-bottom: 32px;
-}
-
-.studio-copy {
-  font-size: var(--text-lead);
-  color: var(--ink-secondary);
-  max-width: 44ch;
-  margin-bottom: 36px;
-}
-
-.studio-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line-hairline);
-}
-
-.metric-val {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 3.4vw, 3.2rem);
-  line-height: 1;
-  margin-bottom: 6px;
-}
-
-.studio-visual-col {
-  grid-column: 8 / 13;
-  position: relative;
-  perspective: 1000px;
 }
 
 .studio-photo-wrap {
@@ -538,15 +530,68 @@ main, header, footer {
   object-fit: cover;
 }
 
+.studio-blueprint-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(21, 21, 19, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 21, 19, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
 .studio-caption-plate {
-  margin-top: 14px;
+  margin-top: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
+.studio-text-stage {
+  grid-column: 7 / 13;
+  padding-left: clamp(0px, 2vw, 28px);
+}
+
+.studio-title {
+  font-size: var(--text-h2);
+  margin-bottom: 28px;
+}
+
+.studio-title em {
+  font-style: italic;
+  color: var(--accent-bronze);
+}
+
+.studio-copy {
+  font-size: var(--text-lead);
+  color: var(--ink-secondary);
+  max-width: 44ch;
+  margin-bottom: 24px;
+}
+
+.studio-metrics-bar {
+  display: flex;
+  gap: clamp(24px, 4vw, 52px);
+  flex-wrap: wrap;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-val {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+  line-height: 1;
+}
+
 /* ==========================================================================
-   04. SECTION C — DISCIPLINES / EXPERTISE (Typographic Architectural Index)
+   04. SECTION C — DISCIPLINES (Typographic Index + Preloaded Visual Stage)
    ========================================================================== */
 .disciplines-layout {
   display: grid;
@@ -557,16 +602,18 @@ main, header, footer {
 
 .disciplines-list {
   grid-column: 1 / 8;
+  display: flex;
+  flex-direction: column;
 }
 
 .discipline-item {
+  width: 100%;
   border-bottom: 1px solid var(--line-hairline);
   padding-block: clamp(22px, 2.8vw, 34px);
   display: grid;
-  grid-template-columns: 56px 1fr auto;
+  grid-template-columns: 44px 1fr auto;
   gap: 16px;
   align-items: baseline;
-  cursor: pointer;
   transition: border-color 0.3s ease, padding-left 0.4s var(--ease-arch);
 }
 
@@ -575,15 +622,23 @@ main, header, footer {
 }
 
 .discipline-item.is-active,
-.discipline-item:hover {
+.discipline-item:hover,
+.discipline-item:focus-visible {
   border-bottom-color: var(--ink-primary);
   padding-left: 10px;
+  outline: none;
+}
+
+.discipline-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .discipline-name {
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 3.1vw, 3rem);
-  line-height: 1.05;
+  line-height: 1.02;
 }
 
 .discipline-item.is-active .discipline-name {
@@ -591,17 +646,16 @@ main, header, footer {
 }
 
 .discipline-desc {
-  grid-column: 2 / 4;
-  max-width: 54ch;
+  max-width: 52ch;
   color: var(--ink-secondary);
-  margin-top: 10px;
   font-size: 0.94rem;
+  line-height: 1.55;
 }
 
 .disciplines-preview {
   grid-column: 9 / 13;
   position: sticky;
-  top: 112px;
+  top: 104px;
 }
 
 .preview-frame {
@@ -612,28 +666,56 @@ main, header, footer {
   border: 1px solid var(--line-hairline);
 }
 
-.preview-frame img {
+.discipline-stage-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s var(--ease-arch), opacity 0.4s ease;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.04);
+  transition:
+    clip-path 0.65s var(--ease-arch),
+    opacity 0.5s ease,
+    transform 0.75s var(--ease-arch);
+}
+
+.discipline-stage-img.is-active {
+  opacity: 1;
+  clip-path: inset(0 0 0% 0);
+  transform: scale(1);
+  z-index: 2;
+}
+
+.preview-grid-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-image:
+    linear-gradient(to right, rgba(246, 245, 241, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 245, 241, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
 }
 
 .preview-meta {
-  padding: 16px 0 0;
+  padding-top: 14px;
   display: flex;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
   border-top: 1px solid var(--line-hairline);
   margin-top: 14px;
 }
 
 /* ==========================================================================
-   05. SECTION D — SELECTED WORKS (Editorial Publication Layouts)
+   05. SECTION D — SELECTED WORKS (4 Distinct Publication Layouts)
    ========================================================================== */
 .works-stack {
   display: flex;
   flex-direction: column;
-  gap: clamp(64px, 9vw, 132px);
+  gap: clamp(72px, 10vw, 148px);
 }
 
 .work-entry {
@@ -643,37 +725,44 @@ main, header, footer {
   align-items: center;
 }
 
-.work-entry--wide .work-media {
-  grid-column: 1 / 9;
-  aspect-ratio: 16 / 10;
+/* Monograph 01: Panoramic Full-Width + Split Marginalia */
+.work-entry--panoramic .work-media {
+  grid-column: 1 / 13;
+  aspect-ratio: 21 / 9;
 }
-.work-entry--wide .work-info {
-  grid-column: 9 / 13;
+.work-entry--panoramic .work-info {
+  grid-column: 1 / 13;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 48px);
+  padding-top: 12px;
 }
 
-.work-entry--offset .work-media {
-  grid-column: 5 / 13;
+/* Monograph 02: Asymmetric Diptych */
+.work-entry--diptych .work-info {
+  grid-column: 1 / 5;
+}
+.work-entry--diptych .work-media {
+  grid-column: 6 / 13;
   aspect-ratio: 4 / 3;
 }
-.work-entry--offset .work-info {
-  grid-column: 1 / 5;
-  order: -1;
-}
 
-.work-entry--portrait .work-media {
+/* Monograph 03: Vertical Monolith */
+.work-entry--monolith .work-media {
   grid-column: 2 / 7;
   aspect-ratio: 4 / 5;
 }
-.work-entry--portrait .work-info {
+.work-entry--monolith .work-info {
   grid-column: 8 / 12;
 }
 
-.work-entry--full .work-media {
-  grid-column: 1 / 8;
-  aspect-ratio: 3 / 2;
+/* Monograph 04: Offset Elevation */
+.work-entry--elevation .work-info {
+  grid-column: 2 / 6;
 }
-.work-entry--full .work-info {
-  grid-column: 9 / 13;
+.work-entry--elevation .work-media {
+  grid-column: 7 / 13;
+  aspect-ratio: 3 / 2;
 }
 
 .work-media {
@@ -711,26 +800,26 @@ main, header, footer {
 }
 
 .work-index {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   display: block;
 }
 
 .work-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.2vw, 3.3rem);
-  line-height: 1.02;
+  font-size: clamp(2rem, 3.2vw, 3.4rem);
+  line-height: 1.0;
   margin-bottom: 14px;
 }
 
 .work-summary {
   color: var(--ink-secondary);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   font-size: 0.95rem;
 }
 
 .work-specs {
   border-top: 1px solid var(--line-hairline);
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .work-spec-row {
@@ -766,7 +855,7 @@ main, header, footer {
 }
 
 /* ==========================================================================
-   06. SECTION E — CONSTRUCTION PROCESS (Dark Obsidian Architectural Zone)
+   06. SECTION E — CONSTRUCTION PROCESS (2.5D Three.js Formation)
    ========================================================================== */
 .section--dark {
   color: var(--ink-light);
@@ -789,32 +878,41 @@ main, header, footer {
 
 .process-blueprint-col {
   grid-column: 1 / 7;
-  position: relative;
 }
 
-.process-svg-frame {
+.process-model-frame {
   border: 1px solid var(--line-hairline-light);
-  padding: clamp(20px, 3vw, 40px);
-  background-color: rgba(26, 26, 23, 0.55);
+  padding: clamp(16px, 2.4vw, 28px);
+  background-color: rgba(26, 26, 23, 0.75);
   aspect-ratio: 4 / 3;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.process-svg-frame svg {
+.process-model-top,
+.process-model-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#process-canvas {
   width: 100%;
-  height: 82%;
+  height: 78%;
+  display: block;
 }
 
 .process-stages-col {
   grid-column: 8 / 13;
+  display: flex;
+  flex-direction: column;
 }
 
 .process-stage {
+  width: 100%;
   padding-block: 16px;
   border-bottom: 1px solid var(--line-hairline-light);
-  cursor: pointer;
   transition: padding-left 0.35s var(--ease-arch), border-color 0.3s ease;
 }
 
@@ -855,35 +953,28 @@ main, header, footer {
 }
 
 /* ==========================================================================
-   07. SECTION F — MATERIALITY & CRAFT
+   07. SECTION F — MATERIALITY & CRAFT (4-Material Tactile Gallery)
    ========================================================================== */
-.material-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: clamp(20px, 2.8vw, 42px);
-  align-items: start;
-}
-
-.material-lead-col {
-  grid-column: 1 / 5;
-}
-
-.material-plates-col {
-  grid-column: 6 / 13;
+.material-header-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(18px, 2.5vw, 32px);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(48px, 6vw, 84px);
 }
 
-.material-plate {
-  position: relative;
+.material-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2vw, 28px);
 }
 
-.material-plate:nth-child(2) {
-  margin-top: clamp(24px, 5vw, 64px);
+.material-plate--offset {
+  margin-top: clamp(24px, 4vw, 56px);
 }
 
 .material-img-box {
+  position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background-color: var(--bg-concrete);
@@ -897,12 +988,39 @@ main, header, footer {
   transition: transform 0.8s var(--ease-arch);
 }
 
+.material-crosshair {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(246, 245, 241, 0.26);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
 .material-plate:hover .material-img-box img {
-  transform: scale(1.04);
+  transform: scale(1.05);
+}
+
+.material-plate:hover .material-crosshair {
+  opacity: 1;
+}
+
+.material-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.material-desc {
+  margin-top: 8px;
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
 }
 
 /* ==========================================================================
-   08. SECTION G — ENQUIRE / CLOSING COMPOSITION
+   08. SECTION G — ENQUIRE & FOOTER
    ========================================================================== */
 .enquire-grid {
   display: grid;
@@ -920,6 +1038,11 @@ main, header, footer {
   margin-bottom: 24px;
 }
 
+.enquire-title em {
+  font-style: italic;
+  color: var(--accent-bronze);
+}
+
 .enquire-offices {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -927,6 +1050,11 @@ main, header, footer {
   margin-top: 40px;
   padding-top: 28px;
   border-top: 1px solid var(--line-hairline);
+}
+
+.office-address {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
 }
 
 .enquire-form-col {
@@ -987,10 +1115,9 @@ main, header, footer {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--accent-bronze);
-  min-height: 1.2em;
+  min-height: 1.4em;
 }
 
-/* Footer */
 .site-footer {
   padding-block: 32px;
   border-top: 1px solid var(--line-hairline);
@@ -1005,13 +1132,13 @@ main, header, footer {
 }
 
 /* ==========================================================================
-   09. CASE STUDY DRAWER / MODAL
+   09. CASE STUDY DOSSIER DRAWER
    ========================================================================== */
 .case-modal {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background-color: rgba(18, 18, 16, 0.65);
+  background-color: rgba(18, 18, 16, 0.68);
   backdrop-filter: blur(6px);
   display: flex;
   justify-content: flex-end;
@@ -1026,7 +1153,7 @@ main, header, footer {
 }
 
 .case-drawer {
-  width: min(680px, 100vw);
+  width: min(720px, 100vw);
   height: 100%;
   background-color: var(--bg-chalk);
   color: var(--ink-primary);
@@ -1037,6 +1164,7 @@ main, header, footer {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  outline: none;
 }
 
 .case-modal.is-open .case-drawer {
@@ -1051,45 +1179,59 @@ main, header, footer {
   border-bottom: 1px solid var(--line-hairline);
 }
 
+.case-close-btn:hover {
+  color: var(--accent-bronze);
+}
+
 .case-drawer-img {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
 
+.case-drawer-title {
+  font-size: clamp(2.2rem, 3.8vw, 3rem);
+  margin-bottom: 10px;
+}
+
+.case-drawer-desc {
+  color: var(--ink-secondary);
+}
+
 /* ==========================================================================
    10. RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1024px) {
-  .hero-headline-col { grid-column: 1 / 13; }
-  .hero-stage-col { grid-column: 1 / 13; max-width: 560px; }
-  .studio-statement-col, .studio-visual-col { grid-column: 1 / 13; }
+  .hero-headline-layer { grid-column: 1 / 13; grid-row: 1; margin-bottom: 32px; }
+  .hero-arch-stage { grid-column: 1 / 13; grid-row: 2; padding-left: 0; }
+  .studio-image-stage, .studio-text-stage { grid-column: 1 / 13; padding-left: 0; }
   .disciplines-list { grid-column: 1 / 13; }
-  .disciplines-preview { display: none; }
-  .work-entry--wide .work-media,
-  .work-entry--wide .work-info,
-  .work-entry--offset .work-media,
-  .work-entry--offset .work-info,
-  .work-entry--portrait .work-media,
-  .work-entry--portrait .work-info,
-  .work-entry--full .work-media,
-  .work-entry--full .work-info {
+  .disciplines-preview { grid-column: 1 / 13; position: static; margin-top: 24px; }
+  .preview-frame { aspect-ratio: 16 / 10; }
+  .work-entry--panoramic .work-info { grid-template-columns: 1fr; }
+  .work-entry--diptych .work-info,
+  .work-entry--diptych .work-media,
+  .work-entry--monolith .work-media,
+  .work-entry--monolith .work-info,
+  .work-entry--elevation .work-info,
+  .work-entry--elevation .work-media {
     grid-column: 1 / 13;
     order: 0;
   }
   .process-blueprint-col, .process-stages-col { grid-column: 1 / 13; }
-  .material-lead-col, .material-plates-col { grid-column: 1 / 13; }
+  .material-header-split { grid-template-columns: 1fr; }
+  .material-gallery { grid-template-columns: 1fr 1fr; }
   .enquire-intro, .enquire-form-col { grid-column: 1 / 13; }
 }
 
 @media (max-width: 768px) {
   .site-nav { display: none; }
   .nav-toggle { display: inline-block; }
-  .studio-metrics { grid-template-columns: 1fr; gap: 16px; }
-  .material-plates-col { grid-template-columns: 1fr; }
-  .material-plate:nth-child(2) { margin-top: 0; }
+  .discipline-item { grid-template-columns: 34px 1fr; }
+  .discipline-tag { grid-column: 2; }
+  .material-gallery { grid-template-columns: 1fr; }
+  .material-plate--offset { margin-top: 0; }
   .enquire-offices { grid-template-columns: 1fr; }
-  .arch-layer-front { left: 12px; bottom: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
