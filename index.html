@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIXTRUCT — Architectural Engineering &amp; Spatial Construction</title>
+  <meta name="description" content="PIXTRUCT is an architectural design and precision construction studio crafting monolithic concrete, limestone, and structural glass environments." />
+
+  <!-- Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Single Shared WebGL Pixel-Reactive Architectural Canvas -->
+  <canvas id="pixel-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Architectural Navigation -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="brand-mark" aria-label="PIXTRUCT Home">
+      <span class="brand-crosshair" aria-hidden="true"></span>
+      <span>PIXTRUCT</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#studio" class="nav-link">Studio</a>
+      <a href="#disciplines" class="nav-link">Disciplines</a>
+      <a href="#works" class="nav-link">Works</a>
+      <a href="#process" class="nav-link">Process</a>
+      <a href="#materiality" class="nav-link">Materiality</a>
+      <a href="#enquire" class="nav-link">Enquire</a>
+    </nav>
+
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#studio" class="drawer-link">Studio</a>
+    <a href="#disciplines" class="drawer-link">Disciplines</a>
+    <a href="#works" class="drawer-link">Works</a>
+    <a href="#process" class="drawer-link">Process</a>
+    <a href="#materiality" class="drawer-link">Materiality</a>
+    <a href="#enquire" class="drawer-link">Enquire</a>
+  </div>
+
+  <main>
+    <!-- ==================================================================
+         SECTION A — HERO: Architecture Coming Into Existence
+         ================================================================== -->
+    <section class="hero" id="hero">
+      <!-- Phase 2 Structural Drafting Lines -->
+      <svg class="hero-drafting-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <line class="draft-line" x1="88" y1="0" x2="88" y2="900" />
+        <line class="draft-line" x1="832" y1="0" x2="832" y2="900" />
+        <line class="draft-line" x1="0" y1="168" x2="1440" y2="168" />
+        <line class="draft-line" x1="0" y1="780" x2="1440" y2="780" />
+        <rect class="draft-line" x="832" y="168" width="480" height="612" />
+      </svg>
+
+      <div class="container hero-grid">
+        <div class="hero-headline-col">
+          <div class="hero-kicker">
+            <span class="hero-kicker-dot" aria-hidden="true"></span>
+            <span class="font-mono-label">Architectural Engineering &amp; Precision Construction</span>
+          </div>
+
+          <h1 class="hero-title font-display">
+            <span class="reveal-mask"><span class="reveal-line">Architecture</span></span>
+            <span class="reveal-mask"><span class="reveal-line">as a <em>living</em></span></span>
+            <span class="reveal-mask"><span class="reveal-line">structural surface.</span></span>
+          </h1>
+
+          <p class="hero-lead">
+            We design and construct monolithic concrete, honed limestone, and structural glass buildings—where every millimetre of tolerance carries quiet spatial permanence.
+          </p>
+        </div>
+
+        <!-- 2.5D Layered Architectural Composition -->
+        <div class="hero-stage-col">
+          <div class="arch-stage-25d" id="hero-stage-25d">
+            <div class="arch-layer-back" aria-hidden="true"></div>
+            <div class="arch-layer-main" id="hero-image-frame">
+              <img src="assets/images/hero-architecture.jpg" alt="Minimalist concrete and glass architectural pavilion by PIXTRUCT" />
+              <div class="pixel-reveal-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="arch-layer-front" aria-hidden="true">
+              <div class="spec-row"><span>ELEV.</span><strong>+14.20 m</strong></div>
+              <div class="spec-row"><span>SYSTEM</span><strong>IN-SITU CONCRETE</strong></div>
+              <div class="spec-row"><span>GRID</span><strong>24 × 24 MODULAR</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-footer-bar">
+        <div class="hero-coords">
+          <span class="font-mono-label">ZURICH · 47.3769° N</span>
+          <span class="font-mono-label">LONDON · 51.5072° N</span>
+          <span class="font-mono-label">MOVE CURSOR TO REVEAL STRUCTURAL GRID</span>
+        </div>
+        <a href="#studio" class="scroll-cue">
+          <span>Explore</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION B — STUDIO / PHILOSOPHY
+         ================================================================== -->
+    <section class="section" id="studio" data-theme="light">
+      <div class="container">
+        <div class="section-header-bar">
+          <span class="font-mono-label">01 / Studio Philosophy</span>
+          <span class="font-mono-label">Established 2014</span>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-statement-col">
+            <h2 class="studio-title font-display">
+              Form follows <em>structure</em>.<br />Space follows light.
+            </h2>
+            <p class="studio-copy">
+              PIXTRUCT bridges architectural conception and master construction under one roof. By uniting structural engineering, material research, and on-site craft, we eliminate the gap between drawing board and poured concrete.
+            </p>
+            <p class="studio-copy">
+              Each commission begins as a structural thesis—stripped of ornament, calibrated to daylight, and built to age with quiet dignity across decades.
+            </p>
+
+            <div class="studio-metrics">
+              <div>
+                <div class="metric-val">42</div>
+                <div class="font-mono-label">Completed Commissions</div>
+              </div>
+              <div>
+                <div class="metric-val">±1.5mm</div>
+                <div class="font-mono-label">Formwork Tolerance</div>
+              </div>
+              <div>
+                <div class="metric-val">18</div>
+                <div class="font-mono-label">Design &amp; Build Awards</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-visual-col">
+            <div class="studio-photo-wrap" data-parallax="0.08">
+              <img src="assets/images/studio-interior.jpg" alt="Minimalist concrete gallery interior illuminated by natural daylight" loading="lazy" />
+            </div>
+            <div class="studio-caption-plate">
+              <span class="font-mono-label">FIG 01.B — DAYLIT CONCRETE GALLERY</span>
+              <span class="font-mono-label">NEUSS / ZURICH ARCHIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION C — DISCIPLINES / EXPERTISE
+         ================================================================== -->
+    <section class="section" id="disciplines" data-theme="light">
+      <div class="container">
+        <div class="section-header-bar">
+          <span class="font-mono-label">02 / Disciplines</span>
+          <span class="font-mono-label">Integrated Design-Build</span>
+        </div>
+
+        <div class="disciplines-layout">
+          <div class="disciplines-list" role="list">
+            <article class="discipline-item is-active" role="listitem" tabindex="0"
+              data-img="assets/images/hero-architecture.jpg"
+              data-code="SPEC 01 — PRIMARY STRUCTURE"
+              data-meta="SPANS UP TO 28M · POST-TENSIONED">
+              <span class="font-mono-label">01</span>
+              <h3 class="discipline-name">Structural Architecture</h3>
+              <span class="font-mono-label">Concept → Permit</span>
+              <p class="discipline-desc">
+                Spatial masterplanning, architectural massing, and cantilevered structural geometry engineered for civic, cultural, and private residences.
+              </p>
+            </article>
+
+            <article class="discipline-item" role="listitem" tabindex="0"
+              data-img="assets/images/project-kloten.jpg"
+              data-code="SPEC 02 — MONOLITHIC EXECUTION"
+              data-meta="BOARD-FORMED · FAIR-FACED C40/50">
+              <span class="font-mono-label">02</span>
+              <h3 class="discipline-name">Precision Construction</h3>
+              <span class="font-mono-label">Site → Handover</span>
+              <p class="discipline-desc">
+                In-house site engineering, architectural formwork carpentry, and high-tolerance concrete casting executed by dedicated master builders.
+              </p>
+            </article>
+
+            <article class="discipline-item" role="listitem" tabindex="0"
+              data-img="assets/images/project-solis.jpg"
+              data-code="SPEC 03 — THERMAL ENVELOPE"
+              data-meta="TRIPLE LOW-IRON · ANODISED FINS">
+              <span class="font-mono-label">03</span>
+              <h3 class="discipline-name">Facade &amp; Envelope Systems</h3>
+              <span class="font-mono-label">Glass · Aluminium</span>
+              <p class="discipline-desc">
+                Bespoke unitised curtain walls, brushed aluminium solar louvers, and recessed shadow-gap detailing engineered for acoustic and thermal performance.
+              </p>
+            </article>
+
+            <article class="discipline-item" role="listitem" tabindex="0"
+              data-img="assets/images/project-foundry.jpg"
+              data-code="SPEC 04 — ADAPTIVE INTERIORS"
+              data-meta="EXPOSED STEEL · HONED STONE">
+              <span class="font-mono-label">04</span>
+              <h3 class="discipline-name">Interior Spatial Engineering</h3>
+              <span class="font-mono-label">Joinery · Light</span>
+              <p class="discipline-desc">
+                Integrated architectural lighting, acoustic plaster planes, raw steel staircases, and monolithic stone joinery calibrated to the millimetre.
+              </p>
+            </article>
+          </div>
+
+          <aside class="disciplines-preview" aria-label="Discipline Preview">
+            <div class="preview-frame">
+              <img id="discipline-preview-img" src="assets/images/hero-architecture.jpg" alt="Selected architectural discipline preview" />
+              <div class="pixel-reveal-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="preview-meta">
+              <span class="font-mono-label" id="discipline-preview-code">SPEC 01 — PRIMARY STRUCTURE</span>
+              <span class="font-mono-label" id="discipline-preview-meta">SPANS UP TO 28M · POST-TENSIONED</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION D — SELECTED WORKS / PORTFOLIO
+         ================================================================== -->
+    <section class="section" id="works" data-theme="light">
+      <div class="container">
+        <div class="section-header-bar">
+          <span class="font-mono-label">03 / Selected Works</span>
+          <span class="font-mono-label">2019 — 2026</span>
+        </div>
+
+        <div class="works-stack">
+          <!-- Work 01 -->
+          <article class="work-entry work-entry--wide" data-project="kloten">
+            <div class="work-media" data-open-case="kloten">
+              <img src="assets/images/project-kloten.jpg" alt="Haus Kloten monolithic concrete residence" loading="lazy" />
+              <div class="work-blueprint-reveal" aria-hidden="true"></div>
+            </div>
+            <div class="work-info">
+              <span class="work-index font-mono-label">PROJECT 01 · RESIDENTIAL</span>
+              <h3 class="work-title">Haus Kloten</h3>
+              <p class="work-summary">
+                A monolithic board-formed concrete residence anchored into a sloped Zurich hillside with an eight-metre cantilevered living volume.
+              </p>
+              <div class="work-specs">
+                <div class="work-spec-row"><span>Location</span><span>Zurich, Switzerland</span></div>
+                <div class="work-spec-row"><span>Gross Area</span><span>640 m²</span></div>
+                <div class="work-spec-row"><span>Structure</span><span>Fair-Faced Concrete &amp; Oak</span></div>
+              </div>
+              <button class="work-cta" data-open-case="kloten">Inspect Dossier →</button>
+            </div>
+          </article>
+
+          <!-- Work 02 -->
+          <article class="work-entry work-entry--offset" data-project="vespera">
+            <div class="work-media" data-open-case="vespera">
+              <img src="assets/images/project-vespera.jpg" alt="Vespera Cultural Pavilion with limestone colonnade and glass" loading="lazy" />
+              <div class="work-blueprint-reveal" aria-hidden="true"></div>
+            </div>
+            <div class="work-info">
+              <span class="work-index font-mono-label">PROJECT 02 · CULTURAL</span>
+              <h3 class="work-title">Vespera Pavilion</h3>
+              <p class="work-summary">
+                Precision-milled limestone colonnades and ultra-clear structural glass framing a serene exhibition hall above a basalt reflecting court.
+              </p>
+              <div class="work-specs">
+                <div class="work-spec-row"><span>Location</span><span>Basel, Switzerland</span></div>
+                <div class="work-spec-row"><span>Gross Area</span><span>1,420 m²</span></div>
+                <div class="work-spec-row"><span>Structure</span><span>Travertine &amp; Low-Iron Glass</span></div>
+              </div>
+              <button class="work-cta" data-open-case="vespera">Inspect Dossier →</button>
+            </div>
+          </article>
+
+          <!-- Work 03 -->
+          <article class="work-entry work-entry--portrait" data-project="foundry">
+            <div class="work-media" data-open-case="foundry">
+              <img src="assets/images/project-foundry.jpg" alt="The Foundry Loft adaptive steel and concrete interior" loading="lazy" />
+              <div class="work-blueprint-reveal" aria-hidden="true"></div>
+            </div>
+            <div class="work-info">
+              <span class="work-index font-mono-label">PROJECT 03 · ADAPTIVE REUSE</span>
+              <h3 class="work-title">The Foundry Loft</h3>
+              <p class="work-summary">
+                Transformation of a 1920s ironworks into a daylit architectural studio using matte-black steel trusses and acoustic concrete slabs.
+              </p>
+              <div class="work-specs">
+                <div class="work-spec-row"><span>Location</span><span>Clerkenwell, London</span></div>
+                <div class="work-spec-row"><span>Gross Area</span><span>1,180 m²</span></div>
+                <div class="work-spec-row"><span>Structure</span><span>Rolled Steel &amp; Cast Concrete</span></div>
+              </div>
+              <button class="work-cta" data-open-case="foundry">Inspect Dossier →</button>
+            </div>
+          </article>
+
+          <!-- Work 04 -->
+          <article class="work-entry work-entry--full" data-project="solis">
+            <div class="work-media" data-open-case="solis">
+              <img src="assets/images/project-solis.jpg" alt="Solis Research Tower brushed aluminium louvered facade" loading="lazy" />
+              <div class="work-blueprint-reveal" aria-hidden="true"></div>
+            </div>
+            <div class="work-info">
+              <span class="work-index font-mono-label">PROJECT 04 · COMMERCIAL</span>
+              <h3 class="work-title">Solis Tower</h3>
+              <p class="work-summary">
+                An eleven-storey research headquarters clad in rhythmic anodised aluminium fins calibrated to solar azimuth angles across all four seasons.
+              </p>
+              <div class="work-specs">
+                <div class="work-spec-row"><span>Location</span><span>Munich, Germany</span></div>
+                <div class="work-spec-row"><span>Gross Area</span><span>8,900 m²</span></div>
+                <div class="work-spec-row"><span>Structure</span><span>Composite Core &amp; Louvers</span></div>
+              </div>
+              <button class="work-cta" data-open-case="solis">Inspect Dossier →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION E — CONSTRUCTION PROCESS (Dark Obsidian Zone)
+         ================================================================== -->
+    <section class="section section--dark" id="process" data-theme="dark">
+      <div class="container">
+        <div class="section-header-bar">
+          <span class="font-mono-label">04 / Construction Sequence</span>
+          <span class="font-mono-label">From Datum Line to Monolith</span>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-blueprint-col">
+            <div class="process-svg-frame">
+              <div class="font-mono-label" id="process-diagram-label">STAGE 01 — ARCHITECTURAL PLANNING &amp; DATUM</div>
+              <!-- Interactive Architectural Elevation SVG -->
+              <svg id="process-blueprint-svg" viewBox="0 0 560 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Architectural construction sequence diagram">
+                <!-- Ground Datum -->
+                <line x1="20" y1="300" x2="540" y2="300" stroke="rgba(246,245,241,0.35)" stroke-width="1" stroke-dasharray="4 4" />
+                <!-- Stage 1: Planning Grid -->
+                <g class="bp-layer" data-stage="1">
+                  <line x1="90" y1="40" x2="90" y2="320" stroke="rgba(246,245,241,0.22)" stroke-width="0.75" />
+                  <line x1="280" y1="40" x2="280" y2="320" stroke="rgba(246,245,241,0.22)" stroke-width="0.75" />
+                  <line x1="470" y1="40" x2="470" y2="320" stroke="rgba(246,245,241,0.22)" stroke-width="0.75" />
+                  <line x1="50" y1="110" x2="510" y2="110" stroke="rgba(246,245,241,0.18)" stroke-width="0.75" />
+                </g>
+                <!-- Stage 2: Foundation -->
+                <g class="bp-layer" data-stage="2">
+                  <rect x="85" y="286" width="390" height="22" stroke="#9e5a3b" stroke-width="1.4" fill="rgba(158,90,59,0.14)" />
+                  <line x1="120" y1="308" x2="120" y2="338" stroke="rgba(246,245,241,0.5)" stroke-width="2" />
+                  <line x1="280" y1="308" x2="280" y2="338" stroke="rgba(246,245,241,0.5)" stroke-width="2" />
+                  <line x1="440" y1="308" x2="440" y2="338" stroke="rgba(246,245,241,0.5)" stroke-width="2" />
+                </g>
+                <!-- Stage 3: Structural Frame -->
+                <g class="bp-layer" data-stage="3">
+                  <rect x="115" y="120" width="10" height="166" stroke="#f6f5f1" stroke-width="1.2" />
+                  <rect x="275" y="120" width="10" height="166" stroke="#f6f5f1" stroke-width="1.2" />
+                  <rect x="405" y="120" width="10" height="166" stroke="#f6f5f1" stroke-width="1.2" />
+                  <rect x="80" y="106" width="410" height="14" stroke="#f6f5f1" stroke-width="1.4" />
+                  <rect x="105" y="196" width="315" height="10" stroke="rgba(246,245,241,0.75)" stroke-width="1" />
+                </g>
+                <!-- Stage 4: Envelope & Glazing -->
+                <g class="bp-layer" data-stage="4">
+                  <rect x="125" y="120" width="150" height="76" fill="rgba(246,245,241,0.06)" stroke="rgba(246,245,241,0.45)" stroke-width="0.8" />
+                  <rect x="285" y="120" width="120" height="76" fill="rgba(246,245,241,0.06)" stroke="rgba(246,245,241,0.45)" stroke-width="0.8" />
+                  <line x1="175" y1="120" x2="175" y2="196" stroke="rgba(246,245,241,0.28)" stroke-width="0.75" />
+                  <line x1="225" y1="120" x2="225" y2="196" stroke="rgba(246,245,241,0.28)" stroke-width="0.75" />
+                </g>
+                <!-- Stage 5 & 6: Monolithic Massing Settlement -->
+                <g class="bp-layer" data-stage="5">
+                  <rect x="80" y="106" width="410" height="14" fill="rgba(246,245,241,0.88)" />
+                  <rect x="415" y="120" width="56" height="166" fill="rgba(246,245,241,0.18)" stroke="#f6f5f1" stroke-width="1" />
+                </g>
+              </svg>
+              <div class="font-mono-label">SECTION A-A · CANTILEVERED PAVILION PROTOTYPE</div>
+            </div>
+          </div>
+
+          <div class="process-stages-col">
+            <div class="process-stage is-active" data-stage="1">
+              <div class="process-stage-head">
+                <span class="font-mono-label">01</span>
+                <h3 class="process-stage-title">Architectural Planning</h3>
+              </div>
+              <p class="process-stage-body">Geotechnical survey, solar orientation studies, and structural grid calibration prior to breaking ground.</p>
+            </div>
+
+            <div class="process-stage" data-stage="2">
+              <div class="process-stage-head">
+                <span class="font-mono-label">02</span>
+                <h3 class="process-stage-title">Substructure &amp; Foundation</h3>
+              </div>
+              <p class="process-stage-body">Deep-pile bedrock anchoring and waterproofed monolithic concrete transfer slabs engineered for zero differential settlement.</p>
+            </div>
+
+            <div class="process-stage" data-stage="3">
+              <div class="process-stage-head">
+                <span class="font-mono-label">03</span>
+                <h3 class="process-stage-title">Structural Framework</h3>
+              </div>
+              <p class="process-stage-body">Post-tensioned concrete cores, precision-welded steel cantilevers, and board-formed architectural shear walls.</p>
+            </div>
+
+            <div class="process-stage" data-stage="4">
+              <div class="process-stage-head">
+                <span class="font-mono-label">04</span>
+                <h3 class="process-stage-title">Envelope &amp; Glazing</h3>
+              </div>
+              <p class="process-stage-body">Floor-to-ceiling low-iron glass assemblies, recessed aluminium channels, and thermal-break stone cladding.</p>
+            </div>
+
+            <div class="process-stage" data-stage="5">
+              <div class="process-stage-head">
+                <span class="font-mono-label">05</span>
+                <h3 class="process-stage-title">Interior Craftsmanship</h3>
+              </div>
+              <p class="process-stage-body">Shadow-gap plasterwork, honed stone flooring, concealed linear illumination, and bespoke architectural hardware.</p>
+            </div>
+
+            <div class="process-stage" data-stage="6">
+              <div class="process-stage-head">
+                <span class="font-mono-label">06</span>
+                <h3 class="process-stage-title">Handover &amp; Permanence</h3>
+              </div>
+              <p class="process-stage-body">Full as-built digital twin documentation, acoustic verification, and long-term structural stewardship.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION F — APPROACH & MATERIALITY
+         ================================================================== -->
+    <section class="section" id="materiality" data-theme="light">
+      <div class="container">
+        <div class="section-header-bar">
+          <span class="font-mono-label">05 / Materiality &amp; Craft</span>
+          <span class="font-mono-label">Tactile Honesty</span>
+        </div>
+
+        <div class="material-grid">
+          <div class="material-lead-col">
+            <h2 class="studio-title font-display">
+              Raw mineral weight,<br /><em>measured</em> to the joint.
+            </h2>
+            <p class="studio-copy">
+              We specify materials that do not require surface concealment: fair-faced concrete, honed European limestone, anodised aluminium, and structural glass. Every joint is drawn at 1:1 scale before fabrication.
+            </p>
+          </div>
+
+          <div class="material-plates-col">
+            <article class="material-plate">
+              <div class="material-img-box">
+                <img src="assets/images/material-concrete.jpg" alt="Architectural concrete wall detail with raking daylight" loading="lazy" />
+              </div>
+              <span class="font-mono-label">MAT 01 — BOARD-FORMED CONCRETE</span>
+              <p style="margin-top:6px; color:var(--ink-secondary); font-size:0.9rem;">
+                C40/50 architectural mix poured against Douglas fir formwork with flush stainless tie-cone reveals.
+              </p>
+            </article>
+
+            <article class="material-plate">
+              <div class="material-img-box">
+                <img src="assets/images/material-limestone.jpg" alt="Honed travertine limestone facade detail" loading="lazy" />
+              </div>
+              <span class="font-mono-label">MAT 02 — HONED TRAVERTINE &amp; LIMESTONE</span>
+              <p style="margin-top:6px; color:var(--ink-secondary); font-size:0.9rem;">
+                Vein-cut natural stone slabs dry-fixed on concealed stainless anchors with 3mm open shadow joints.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION G — CONTACT / ENQUIRY
+         ================================================================== -->
+    <section class="section" id="enquire" data-theme="light">
+      <div class="container">
+        <div class="section-header-bar">
+          <span class="font-mono-label">06 / Commissions &amp; Enquiries</span>
+          <span class="font-mono-label">2026 — 2027 Availability</span>
+        </div>
+
+        <div class="enquire-grid">
+          <div class="enquire-intro">
+            <h2 class="enquire-title font-display">
+              Initiate a new<br /><em>architectural</em> dialogue.
+            </h2>
+            <p class="studio-copy">
+              We undertake a selective number of residential, cultural, and commercial commissions each year. Share your site parameters or project brief with our senior partners.
+            </p>
+
+            <div class="enquire-offices">
+              <div>
+                <div class="font-mono-label" style="margin-bottom:8px;">ZURICH STUDIO</div>
+                <p style="font-size:0.92rem; color:var(--ink-secondary);">
+                  Talstrasse 82<br />
+                  8001 Zürich, Switzerland<br />
+                  +41 44 580 24 10
+                </p>
+              </div>
+              <div>
+                <div class="font-mono-label" style="margin-bottom:8px;">LONDON STUDIO</div>
+                <p style="font-size:0.92rem; color:var(--ink-secondary);">
+                  14 Clerkenwell Green<br />
+                  London EC1R 0DP, UK<br />
+                  +44 20 7946 0821
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="enquire-form-col">
+            <form class="arch-form" id="enquire-form" novalidate>
+              <div class="form-field">
+                <label class="font-mono-label" for="client-name">Name / Organisation</label>
+                <input type="text" id="client-name" name="name" placeholder="Elena Vance — Vance Cultural Trust" required />
+              </div>
+              <div class="form-field">
+                <label class="font-mono-label" for="client-email">Email Address</label>
+                <input type="email" id="client-email" name="email" placeholder="elena@vance-trust.org" required />
+              </div>
+              <div class="form-field">
+                <label class="font-mono-label" for="project-type">Commission Typology</label>
+                <select id="project-type" name="typology">
+                  <option value="residential">Private Monolithic Residence</option>
+                  <option value="cultural">Cultural / Exhibition Pavilion</option>
+                  <option value="commercial">Commercial / Research Headquarters</option>
+                  <option value="adaptive">Adaptive Reuse &amp; Structural Fit-Out</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="font-mono-label" for="project-brief">Site &amp; Scope Notes</label>
+                <textarea id="project-brief" name="brief" rows="3" placeholder="Location, approximate floor area, and target timeline..." required></textarea>
+              </div>
+              <button type="submit" class="submit-btn">Transmit Brief →</button>
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="font-mono-label">© 2026 PIXTRUCT ARCHITECTURAL ENGINEERING</span>
+      <span class="font-mono-label">ZURICH · LONDON · MUNICH</span>
+      <a href="#hero" class="font-mono-label">Back to Datum ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Drawer -->
+  <div class="case-modal" id="case-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="case-title">
+    <div class="case-drawer">
+      <div class="case-drawer-top">
+        <span class="font-mono-label" id="case-code">PROJECT DOSSIER</span>
+        <button class="font-mono-label" id="case-close" aria-label="Close dossier">Close [×]</button>
+      </div>
+      <img class="case-drawer-img" id="case-img" src="" alt="" />
+      <div>
+        <h3 class="font-display" id="case-title" style="font-size:2.6rem; margin-bottom:10px;"></h3>
+        <p id="case-desc" style="color:var(--ink-secondary);"></p>
+      </div>
+      <div class="work-specs" id="case-specs"></div>
+    </div>
+  </div>
+
+  <!-- External Libraries: GSAP, ScrollTrigger, Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Modular Application Entry -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

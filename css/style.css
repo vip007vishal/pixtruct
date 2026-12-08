@@ -1,0 +1,1100 @@
+/* ==========================================================================
+   PIXTRUCT — Architectural Digital Canvas Stylesheet
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: auto; /* Controlled by Lenis */
+  background-color: var(--bg-chalk);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.62;
+  color: var(--ink-primary);
+  background-color: transparent;
+  overflow-x: hidden;
+  position: relative;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Fixed WebGL Pixel-Reactive Surface Canvas */
+#pixel-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.no-webgl #pixel-canvas {
+  display: none;
+}
+
+.no-webgl body {
+  background-color: var(--bg-chalk);
+  background-image:
+    linear-gradient(to right, rgba(21, 21, 19, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 21, 19, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Main Content Layer */
+main, header, footer {
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.text-accent {
+  color: var(--accent-bronze);
+}
+
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.reveal-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   01. NAVIGATION — Minimal Architectural Header
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 22px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.45s var(--ease-arch), border-color 0.45s var(--ease-arch), padding 0.45s var(--ease-arch), color 0.35s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-scrolled {
+  padding-block: 14px;
+  background-color: rgba(246, 245, 241, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--line-hairline);
+}
+
+.site-header.is-dark-zone.is-scrolled {
+  background-color: rgba(18, 18, 16, 0.86);
+  border-bottom-color: var(--line-hairline-light);
+  color: var(--ink-light);
+}
+
+.site-header.is-dark-zone:not(.is-scrolled) {
+  color: var(--ink-light);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.brand-crosshair {
+  width: 14px;
+  height: 14px;
+  position: relative;
+  display: inline-block;
+}
+
+.brand-crosshair::before,
+.brand-crosshair::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.brand-crosshair::before {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.brand-crosshair::after {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 38px);
+}
+
+.nav-link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-block: 4px;
+  opacity: 0.78;
+  transition: opacity 0.25s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s var(--ease-arch);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  opacity: 1;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.nav-toggle {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 0;
+}
+
+/* Mobile Drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background-color: var(--bg-obsidian);
+  color: var(--ink-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--gutter);
+  gap: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-arch);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer a {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 9vw, 3.8rem);
+  line-height: 1.08;
+  border-bottom: 1px solid var(--line-hairline-light);
+  padding-bottom: 12px;
+}
+
+/* ==========================================================================
+   02. SECTION A — HERO: Architecture Coming Into Existence
+   ========================================================================== */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(92px, 12vh, 132px);
+  padding-bottom: clamp(28px, 4vh, 48px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Architectural Drafting Lines Overlay */
+.hero-drafting-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.36;
+}
+
+.hero-drafting-svg line,
+.hero-drafting-svg rect {
+  stroke: var(--ink-primary);
+  stroke-width: 0.75;
+  fill: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(16px, 2.2vw, 32px);
+  align-items: end;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-headline-col {
+  grid-column: 1 / 8;
+  padding-bottom: clamp(12px, 3vh, 36px);
+}
+
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.hero-kicker-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-bronze);
+  display: inline-block;
+}
+
+.hero-title {
+  font-size: var(--text-hero);
+  margin-bottom: 28px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent-bronze);
+}
+
+.hero-lead {
+  max-width: 46ch;
+  font-size: var(--text-lead);
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+/* 2.5D Layered Architectural Hero Visualisation */
+.hero-stage-col {
+  grid-column: 8 / 13;
+  perspective: 1200px;
+}
+
+.arch-stage-25d {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.arch-layer-back {
+  position: absolute;
+  inset: -14px 14px 14px -14px;
+  border: 1px solid var(--line-hairline-strong);
+  transform: translateZ(-28px);
+  pointer-events: none;
+}
+
+.arch-layer-main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-concrete);
+  transform: translateZ(0px);
+  box-shadow: 0 28px 60px -24px rgba(21, 21, 19, 0.22);
+}
+
+.arch-layer-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 0.9s var(--ease-arch);
+}
+
+/* Localized Pixel-Cell Reveal Curtain on Hero Image */
+.pixel-reveal-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(246, 245, 241, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 245, 241, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.45;
+}
+
+.arch-layer-front {
+  position: absolute;
+  left: -24px;
+  bottom: 24px;
+  padding: 14px 18px;
+  background-color: rgba(246, 245, 241, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-hairline);
+  transform: translateZ(34px);
+  min-width: 210px;
+}
+
+.arch-layer-front .spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+.arch-layer-front .spec-row + .spec-row {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.arch-layer-front strong {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.hero-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-hairline);
+  position: relative;
+  z-index: 3;
+}
+
+.hero-coords {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.scroll-cue-line {
+  width: 32px;
+  height: 1px;
+  background-color: var(--ink-primary);
+  transform-origin: left center;
+}
+
+/* ==========================================================================
+   03. SECTION B — STUDIO / PHILOSOPHY
+   ========================================================================== */
+.section {
+  padding-block: var(--section-space);
+  position: relative;
+}
+
+.section-header-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-hairline);
+  margin-bottom: clamp(40px, 6vw, 84px);
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+
+.studio-statement-col {
+  grid-column: 1 / 7;
+}
+
+.studio-title {
+  font-size: var(--text-h2);
+  margin-bottom: 32px;
+}
+
+.studio-copy {
+  font-size: var(--text-lead);
+  color: var(--ink-secondary);
+  max-width: 44ch;
+  margin-bottom: 36px;
+}
+
+.studio-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.metric-val {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.studio-visual-col {
+  grid-column: 8 / 13;
+  position: relative;
+  perspective: 1000px;
+}
+
+.studio-photo-wrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--bg-concrete);
+}
+
+.studio-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.studio-caption-plate {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ==========================================================================
+   04. SECTION C — DISCIPLINES / EXPERTISE (Typographic Architectural Index)
+   ========================================================================== */
+.disciplines-layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+
+.disciplines-list {
+  grid-column: 1 / 8;
+}
+
+.discipline-item {
+  border-bottom: 1px solid var(--line-hairline);
+  padding-block: clamp(22px, 2.8vw, 34px);
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  cursor: pointer;
+  transition: border-color 0.3s ease, padding-left 0.4s var(--ease-arch);
+}
+
+.discipline-item:first-child {
+  border-top: 1px solid var(--line-hairline);
+}
+
+.discipline-item.is-active,
+.discipline-item:hover {
+  border-bottom-color: var(--ink-primary);
+  padding-left: 10px;
+}
+
+.discipline-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.1vw, 3rem);
+  line-height: 1.05;
+}
+
+.discipline-item.is-active .discipline-name {
+  color: var(--accent-bronze);
+}
+
+.discipline-desc {
+  grid-column: 2 / 4;
+  max-width: 54ch;
+  color: var(--ink-secondary);
+  margin-top: 10px;
+  font-size: 0.94rem;
+}
+
+.disciplines-preview {
+  grid-column: 9 / 13;
+  position: sticky;
+  top: 112px;
+}
+
+.preview-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--bg-concrete);
+  border: 1px solid var(--line-hairline);
+}
+
+.preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-arch), opacity 0.4s ease;
+}
+
+.preview-meta {
+  padding: 16px 0 0;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line-hairline);
+  margin-top: 14px;
+}
+
+/* ==========================================================================
+   05. SECTION D — SELECTED WORKS (Editorial Publication Layouts)
+   ========================================================================== */
+.works-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(64px, 9vw, 132px);
+}
+
+.work-entry {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(20px, 2.8vw, 44px);
+  align-items: center;
+}
+
+.work-entry--wide .work-media {
+  grid-column: 1 / 9;
+  aspect-ratio: 16 / 10;
+}
+.work-entry--wide .work-info {
+  grid-column: 9 / 13;
+}
+
+.work-entry--offset .work-media {
+  grid-column: 5 / 13;
+  aspect-ratio: 4 / 3;
+}
+.work-entry--offset .work-info {
+  grid-column: 1 / 5;
+  order: -1;
+}
+
+.work-entry--portrait .work-media {
+  grid-column: 2 / 7;
+  aspect-ratio: 4 / 5;
+}
+.work-entry--portrait .work-info {
+  grid-column: 8 / 12;
+}
+
+.work-entry--full .work-media {
+  grid-column: 1 / 8;
+  aspect-ratio: 3 / 2;
+}
+.work-entry--full .work-info {
+  grid-column: 9 / 13;
+}
+
+.work-media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-concrete);
+  cursor: pointer;
+}
+
+.work-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.95s var(--ease-arch);
+}
+
+.work-media:hover img {
+  transform: scale(1.045);
+}
+
+.work-blueprint-reveal {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(246, 245, 241, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 245, 241, 0.22) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-arch);
+  pointer-events: none;
+}
+
+.work-media:hover .work-blueprint-reveal {
+  opacity: 1;
+}
+
+.work-index {
+  margin-bottom: 12px;
+  display: block;
+}
+
+.work-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 3.3rem);
+  line-height: 1.02;
+  margin-bottom: 14px;
+}
+
+.work-summary {
+  color: var(--ink-secondary);
+  margin-bottom: 22px;
+  font-size: 0.95rem;
+}
+
+.work-specs {
+  border-top: 1px solid var(--line-hairline);
+  margin-bottom: 24px;
+}
+
+.work-spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.work-spec-row span:first-child {
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.work-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ink-primary);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.work-cta:hover {
+  color: var(--accent-bronze);
+  border-bottom-color: var(--accent-bronze);
+}
+
+/* ==========================================================================
+   06. SECTION E — CONSTRUCTION PROCESS (Dark Obsidian Architectural Zone)
+   ========================================================================== */
+.section--dark {
+  color: var(--ink-light);
+}
+
+.section--dark .section-header-bar {
+  border-bottom-color: var(--line-hairline-light);
+}
+
+.section--dark .font-mono-label {
+  color: var(--ink-light-muted);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+}
+
+.process-blueprint-col {
+  grid-column: 1 / 7;
+  position: relative;
+}
+
+.process-svg-frame {
+  border: 1px solid var(--line-hairline-light);
+  padding: clamp(20px, 3vw, 40px);
+  background-color: rgba(26, 26, 23, 0.55);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.process-svg-frame svg {
+  width: 100%;
+  height: 82%;
+}
+
+.process-stages-col {
+  grid-column: 8 / 13;
+}
+
+.process-stage {
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line-hairline-light);
+  cursor: pointer;
+  transition: padding-left 0.35s var(--ease-arch), border-color 0.3s ease;
+}
+
+.process-stage:first-child {
+  border-top: 1px solid var(--line-hairline-light);
+}
+
+.process-stage.is-active {
+  padding-left: 12px;
+  border-bottom-color: var(--accent-bronze);
+}
+
+.process-stage-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.process-stage-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.1vw, 1.95rem);
+}
+
+.process-stage.is-active .process-stage-title {
+  color: #e4b59c;
+}
+
+.process-stage-body {
+  margin-top: 8px;
+  padding-left: 34px;
+  font-size: 0.9rem;
+  color: var(--ink-light-muted);
+  display: none;
+}
+
+.process-stage.is-active .process-stage-body {
+  display: block;
+}
+
+/* ==========================================================================
+   07. SECTION F — MATERIALITY & CRAFT
+   ========================================================================== */
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(20px, 2.8vw, 42px);
+  align-items: start;
+}
+
+.material-lead-col {
+  grid-column: 1 / 5;
+}
+
+.material-plates-col {
+  grid-column: 6 / 13;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 2.5vw, 32px);
+}
+
+.material-plate {
+  position: relative;
+}
+
+.material-plate:nth-child(2) {
+  margin-top: clamp(24px, 5vw, 64px);
+}
+
+.material-img-box {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--bg-concrete);
+  margin-bottom: 14px;
+}
+
+.material-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-arch);
+}
+
+.material-plate:hover .material-img-box img {
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   08. SECTION G — ENQUIRE / CLOSING COMPOSITION
+   ========================================================================== */
+.enquire-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(24px, 3vw, 52px);
+  align-items: start;
+}
+
+.enquire-intro {
+  grid-column: 1 / 7;
+}
+
+.enquire-title {
+  font-size: var(--text-h2);
+  margin-bottom: 24px;
+}
+
+.enquire-offices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.enquire-form-col {
+  grid-column: 8 / 13;
+}
+
+.arch-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-hairline-strong);
+  padding: 10px 0;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  color: var(--ink-primary);
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.25s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-bottom-color: var(--accent-bronze);
+}
+
+.submit-btn {
+  align-self: flex-start;
+  padding: 14px 28px;
+  background-color: var(--ink-primary);
+  color: var(--ink-light);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: var(--accent-bronze);
+}
+
+.form-status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-bronze);
+  min-height: 1.2em;
+}
+
+/* Footer */
+.site-footer {
+  padding-block: 32px;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   09. CASE STUDY DRAWER / MODAL
+   ========================================================================== */
+.case-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: rgba(18, 18, 16, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-arch);
+}
+
+.case-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.case-drawer {
+  width: min(680px, 100vw);
+  height: 100%;
+  background-color: var(--bg-chalk);
+  color: var(--ink-primary);
+  padding: clamp(24px, 4vw, 48px);
+  overflow-y: auto;
+  transform: translateX(40px);
+  transition: transform 0.45s var(--ease-arch);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.case-modal.is-open .case-drawer {
+  transform: translateX(0);
+}
+
+.case-drawer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.case-drawer-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-headline-col { grid-column: 1 / 13; }
+  .hero-stage-col { grid-column: 1 / 13; max-width: 560px; }
+  .studio-statement-col, .studio-visual-col { grid-column: 1 / 13; }
+  .disciplines-list { grid-column: 1 / 13; }
+  .disciplines-preview { display: none; }
+  .work-entry--wide .work-media,
+  .work-entry--wide .work-info,
+  .work-entry--offset .work-media,
+  .work-entry--offset .work-info,
+  .work-entry--portrait .work-media,
+  .work-entry--portrait .work-info,
+  .work-entry--full .work-media,
+  .work-entry--full .work-info {
+    grid-column: 1 / 13;
+    order: 0;
+  }
+  .process-blueprint-col, .process-stages-col { grid-column: 1 / 13; }
+  .material-lead-col, .material-plates-col { grid-column: 1 / 13; }
+  .enquire-intro, .enquire-form-col { grid-column: 1 / 13; }
+}
+
+@media (max-width: 768px) {
+  .site-nav { display: none; }
+  .nav-toggle { display: inline-block; }
+  .studio-metrics { grid-template-columns: 1fr; gap: 16px; }
+  .material-plates-col { grid-template-columns: 1fr; }
+  .material-plate:nth-child(2) { margin-top: 0; }
+  .enquire-offices { grid-template-columns: 1fr; }
+  .arch-layer-front { left: 12px; bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
