@@ -78,6 +78,7 @@ export class VoxelGeometryFactory {
         const grp = new THREE.Group();
         for (const [matName, list] of Object.entries(matMap)) {
           const im = new THREE.InstancedMesh(this.unitBox, this.mats.get(matName), list.length);
+          im.frustumCulled = false;
           im.castShadow = false;
           im.receiveShadow = false;
           list.forEach((b, idx) => {

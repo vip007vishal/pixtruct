@@ -78,9 +78,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. Hero Voxel World
   const heroWorld = builder.buildHeroWorld();
-  const heroCam = pixelRenderer.createIsoCamera(11.5);
-  heroCam.position.set(24, 19, 24);
-  heroCam.lookAt(0, 3, 0);
+  const heroCam = pixelRenderer.createIsoCamera(13.5);
+  heroCam.position.set(26, 22, 26);
+  heroCam.lookAt(0, 4.5, 0);
   pixelRenderer.addView({
     id: 'hero',
     element: document.getElementById('voxel-hero'),
@@ -279,6 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dossierView.scene = projectViews[key].scene;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
+    pixelRenderer.setSoloView('dossier');
     motion.lenis?.stop();
     caseClose?.focus();
   };
@@ -287,6 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
+    pixelRenderer.setSoloView(null);
     motion.lenis?.start();
     lastTriggerEl?.focus?.();
   };

@@ -144,6 +144,7 @@ export class MotionSystem {
       start: 'top 55%',
       end: 'bottom 60%',
       onUpdate: (self) => {
+        if (Math.abs(self.getVelocity()) < 2) return;
         const nextStage = Math.min(6, Math.max(1, Math.floor(self.progress * 6) + 1));
         if (nextStage !== lastStage) {
           lastStage = nextStage;

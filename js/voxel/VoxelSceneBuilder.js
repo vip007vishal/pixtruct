@@ -83,7 +83,11 @@ export class VoxelSceneBuilder {
     jibBuilder.fillBox(6, -5, -1, 8, -4, 1, 'concrete', 3); // suspended slab
     const craneJib = jibBuilder.buildSingleGroup();
     craneJib.position.set(-9, 14, -6);
-    worldGroup.add(craneJib);
+    if (stageGroups[3]) {
+      stageGroups[3].add(craneJib);
+    } else {
+      worldGroup.add(craneJib);
+    }
 
     scene.add(worldGroup);
     return { scene, worldGroup, stageGroups, craneJib };

@@ -11,6 +11,7 @@ export class PixelRenderer {
     this.reducedMotion = Boolean(options.reducedMotion);
     this.pixelScale = window.innerWidth < 768 ? 2.5 : 3.2;
     this.views = [];
+    this.soloViewId = null;
     this.isAvailable = false;
     this.isVisible = true;
     this._rafId = null;
@@ -74,6 +75,13 @@ export class PixelRenderer {
     return view;
   }
 
+  setSoloView(id) {
+    this.soloViewId = id;
+    if (this.canvas) {
+      this.canvas.style.zIndex = id ? '85' : '1';
+    }
+  }
+
   _animate() {
     this._rafId = requestAnimationFrame(() => this._animate());
     if (!this.isAvailable || !this.isVisible) return;
@@ -95,6 +103,8 @@ export class PixelRenderer {
     for (let i = 0; i < this.views.length; i++) {
       const v = this.views[i];
       if (!v.element) continue;
+      if (this.soloViewId && v.id !== this.soloViewId) continue;
+      if (!this.soloViewId && v.id === 'dossier') continue;
       const rect = v.element.getBoundingClientRect();
 
       if (rect.bottom < 0 || rect.top > winH || rect.right < 0 || rect.left > winW || rect.width < 8 || rect.height < 8) {
