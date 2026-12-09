@@ -216,7 +216,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 7. Materiality: 5 Voxel Material Samples
   ['concrete', 'limestone', 'glass', 'steel', 'timber'].forEach((matKey, i) => {
     const sample = builder.buildMaterialSample(matKey);
-    const cam = pixelRenderer.createIsoCamera(3.8);
+    const cam = pixelRenderer.createIsoCamera(4.2);
+    cam.lookAt(0, 0, 0);
     pixelRenderer.addView({
       id: `mat-${matKey}`,
       element: document.getElementById(`voxel-mat-${matKey}`),

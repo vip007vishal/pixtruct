@@ -415,6 +415,17 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.addEventListener('DOMContentLoaded', function () {
+        var b = document.createElement('div');
+        b.className = 'px-panel px-ui';
+        b.style.cssText = 'position:fixed;bottom:16px;left:16px;right:16px;z-index:99;background:#151513;color:#f6f5f1;border-color:#9e5a3b;';
+        b.textContent = 'PIXTRUCT REQUIRES AN HTTP SERVER FOR ES MODULES (E.G. PYTHON -M HTTP.SERVER 8092).';
+        document.body.appendChild(b);
+      });
+    }
+  </script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
